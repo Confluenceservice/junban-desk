@@ -1,0 +1,41 @@
+# Dependabot: security alerts are always on for public repos; this adds
+# scheduled version-update PRs for both npm projects (the Forge backend at the
+# root and the Custom UI in static/queue each have their own lockfile) and for
+# the GitHub Actions used by the workflows.
+#
+# No workflow runs `npm test` or `npm run lint` on pull requests yet, so a
+# green Dependabot PR has only passed the CVE gate (prioritize-cves.yml).
+# Run the tests and build the queue locally before merging.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Pacific/Auckland"
+    open-pull-requests-limit: 5
+    groups:
+      # One PR for all minor+patch bumps keeps the queue reviewable.
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "npm"
+    directory: "/static/queue"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Pacific/Auckland"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
