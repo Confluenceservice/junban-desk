@@ -11,7 +11,7 @@
     "deploy:prod": "node scripts/deploy-prod.js"
   },
   "devDependencies": {
-    "eslint": "^8.56.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "vitest": "^4.1.9"
   },
