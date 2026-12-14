@@ -10,6 +10,12 @@ SemVer.
 
 ## [Released]
 
+### Security
+
+- Refreshed both lockfiles (Forge backend and queue UI) to patched versions
+  of undici, markdown-it and fast-uri, clearing the two high-severity npm
+  audit advisories; no `package.json` ranges changed
+
 ### Changed
 
 - Renamed the app from re-desk to Junban Desk across the manifest template,
